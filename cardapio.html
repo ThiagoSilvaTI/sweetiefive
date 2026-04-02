@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Configuração básica do site -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título da página que aparece no navegador -->
+    <title>Cardápio - Sweet Five</title>
+
+    <!-- Arquivo CSS principal -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="index.html" class="logo">
+                <img src="https://image2url.com/r2/default/images/1773789252685-75ccb814-1676-406d-8090-5579f97a2e01.jpg" alt="Logo Sweet Five" class="logo-img" width="40">
+                <span class="logo-text">Sweet Five</span>
+            </a>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="cardapio.html" class="nav-link nav-active">Cardápio</a>
+                <a href="carrinho.html" class="nav-link nav-cart">
+                    Carrinho
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+                <a href="contato.html" class="nav-link">Fale Conosco</a>
+                <a href="login.html" class="nav-link">Login</a>
+
+                <!-- BOTÃO ADMIN -->
+                <button class="btn-admin" id="adminToggle">Admin</button>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+    </header>
+
+    <!-- PAINEL ADMIN -->
+    <section class="admin-panel" id="adminPanel">
+        <div class="container">
+
+            <h2>Painel do Administrador</h2>
+            <p class="admin-hint">Adicione novos doces ao cardápio</p>
+
+            <form class="admin-form" id="adminForm">
+
+                <div class="form-group">
+                    <label for="doceNome">Nome do Doce</label>
+                    <input type="text" id="doceNome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="doceDescricao">Descrição</label>
+                    <textarea id="doceDescricao"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="docePreco">Preço (R$)</label>
+                        <input type="number" id="docePreco" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doceImagem">URL da Imagem</label>
+                        <input type="url" id="doceImagem">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Adicionar Doce
+                </button>
+
+            </form>
+
+            <button class="btn-close-admin" id="closeAdmin">
+                Fechar Painel
+            </button>
+
+        </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="cardapio">
+        <div class="container">
+
+            <h2 class="section-title">Nosso Cardápio</h2>
+
+            <p class="section-subtitle">
+                Escolha os doces que vão adoçar seu dia
+            </p>
+
+            <div class="doces-grid" id="docesGrid"></div>
+
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Sweet Five - Doces que Encantam 💕</p>
+        </div>
+    </footer>
+
+    <!-- 🔐 PROTEÇÃO ADMIN (ADICIONADO) -->
+    <script>
+    const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+
+    if (!usuario || usuario.tipo !== "admin") {
+
+        // esconder botão admin
+        const btnAdmin = document.getElementById("adminToggle");
+        if (btnAdmin) btnAdmin.style.display = "none";
+
+        // esconder painel admin
+        const painel = document.getElementById("adminPanel");
+        if (painel) painel.style.display = "none";
+    }
+    </script>
+
+    <!-- SCRIPTS ORIGINAIS -->
+    <script src="config.js"></script>
+    <script src="common.js"></script>
+    <script src="cardapio.js"></script>
+
+</body>
+</html>

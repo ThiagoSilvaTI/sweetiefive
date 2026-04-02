@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Sweet Five</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+
+           <!-- Logo do site (imagem + nome) -->
+            <a href="index.html" class="logo">
+                <!-- Logo em imagem -->
+                <img src="https://image2url.com/r2/default/images/1773789252685-75ccb814-1676-406d-8090-5579f97a2e01.jpg" alt="Logo Sweet Five" class="logo-img" width="40">
+
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="cardapio.html" class="nav-link">Cardápio</a>
+                <a href="carrinho.html" class="nav-link nav-cart nav-active">
+                    Carrinho
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+                <a href="contato.html" class="nav-link">Fale Conosco</a>
+                <a href="login.html" class="nav-link">Login</a>
+
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="carrinho">
+        <div class="container">
+            <h2 class="section-title">Seu Carrinho</h2>
+            
+            <div class="cart-content">
+                <div class="cart-items" id="cartItems">
+                    <p class="cart-empty" id="cartEmpty">Seu carrinho está vazio. <a href="cardapio.html">Adicione doces!</a></p>
+                </div>
+
+                <!-- Tabela de Taxa por Bairro -->
+                <div class="taxa-bairro-section">
+                    <h3>Taxa de Entrega por Bairro</h3>
+                    <p class="taxa-info">Valores entre R$ 2,00 e R$ 5,00</p>
+                    <div class="table-wrapper">
+                        <table class="taxa-table">
+                            <thead>
+                                <tr>
+                                    <th>Bairro</th>
+                                    <th>Taxa</th>
+                                </tr>
+                            </thead>
+                            <tbody id="taxaTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Formulário de Finalização -->
+                <div class="checkout-section" id="checkoutSection">
+                    <h3>Finalizar Pedido</h3>
+                    <form class="checkout-form" id="checkoutForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkoutNome">Nome *</label>
+                                <input type="text" id="checkoutNome" required placeholder="Seu nome completo">
+                            </div>
+                            <div class="form-group">
+                                <label for="checkoutEmail">E-mail *</label>
+                                <input type="email" id="checkoutEmail" required placeholder="seu@email.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkoutCpf">CPF *</label>
+                                <input type="text" id="checkoutCpf" required placeholder="000.000.000-00" maxlength="14">
+                            </div>
+                            <div class="form-group">
+                                <label for="checkoutBairro">Bairro (para taxa de entrega) *</label>
+                                <select id="checkoutBairro" required>
+                                    <option value="">Selecione seu bairro</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkoutEndereco">Endereço completo *</label>
+                            <input type="text" id="checkoutEndereco" required placeholder="Rua, número, complemento">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkoutCupom">Cupom de desconto</label>
+                                <input type="text" id="checkoutCupom" placeholder="Código do cupom" maxlength="20">
+                                <span class="cupom-msg" id="cupomMsg"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Valor total</label>
+                                <div class="valor-total-display" id="valorTotalDisplay">R$ 0,00</div>
+                            </div>
+                        </div>
+                        <div class="order-info" id="orderInfo">
+                            <div class="order-code-box">
+                                <strong>Código do pedido:</strong> <span id="orderCode">-----</span>
+                            </div>
+                            <div class="entregador-box">
+                                <strong>Entregador:</strong> <span id="entregadorNome">A ser definido</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-checkout" id="checkoutBtn">
+                            Finalizar 
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Sweet Five - Doces que Encantam 💕</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="common.js"></script>
+    <script src="carrinho.js"></script>
+    
+</body>
+</html>

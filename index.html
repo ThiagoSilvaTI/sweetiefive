@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Five - Doces que Encantam</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+
+           <!-- Logo do site (imagem + nome) -->
+            <a href="index.html" class="logo">
+                <!-- Logo em imagem -->
+                <img src="https://image2url.com/r2/default/images/1773789252685-75ccb814-1676-406d-8090-5579f97a2e01.jpg" alt="Logo Sweet Five" class="logo-img" width="40">
+
+            <nav class="nav">
+                <a href="index.html" class="nav-link nav-active">Início</a>
+                <a href="cardapio.html" class="nav-link">Cardápio</a>
+                <a href="carrinho.html" class="nav-link nav-cart">
+                    Carrinho
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+                <a href="contato.html" class="nav-link">Fale Conosco</a>
+                <a href="login.html" class="nav-link">Login</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Sweet Five</h1>
+            <p class="hero-subtitle">Doces feitos com amor para adoçar sua vida</p>
+            <a href="cardapio.html" class="btn btn-primary">Ver Cardápio</a>
+        </div>
+        <div class="hero-decoration">🍭</div>
+    </section>
+
+    <section class="page-links">
+        <div class="container">
+            <div class="links-grid">
+                <a href="cardapio.html" class="page-link-card">
+                    <span class="page-link-icon">📋</span>
+                    <h3>Cardápio</h3>
+                    <p>Veja nossos doces</p>
+                </a>
+                <a href="carrinho.html" class="page-link-card">
+                    <span class="page-link-icon">🛒</span>
+                    <h3>Carrinho</h3>
+                    <p>Seu pedido</p>
+                </a>
+            
+                </a>
+                <a href="contato.html" class="page-link-card">
+                    <span class="page-link-icon">💬</span>
+                    <h3>Fale Conosco</h3>
+                    <p>WhatsApp e Instagram</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Sweet Five - Doces que Encantam 💕</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="common.js"></script>
+</body>
+</html>

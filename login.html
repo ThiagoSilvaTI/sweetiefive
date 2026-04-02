@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <header class="header">
+  <div class="container header-content">
+   
+   
+    <!-- Botão de sair visível -->
+    <button id="logoutBtn" class="btn btn-secondary">Sair</button>
+  </div>
+</header>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    logoutBtn.addEventListener("click", () => {
+        const adminLogado = localStorage.getItem("adminLogado");
+
+        if (adminLogado) {
+            // Se for admin, volta a ser cliente
+            localStorage.removeItem("adminLogado");
+            localStorage.setItem("usuarioLogado", JSON.stringify({ tipo: "cliente" }));
+
+            alert("Você saiu da conta de administrador e agora está como cliente.");
+            window.location.href = "index.html"; // redireciona para página inicial como cliente
+        } else {
+            // Se for cliente, apenas sai
+            localStorage.removeItem("usuarioLogado");
+            alert("Você saiu da sua conta.");
+            window.location.href = "login.html"; // volta para login
+        }
+    });
+});
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Sweet Five</title>
+<style>
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* CORES */
+:root {
+    --rosa-principal: #e91e8c;
+    --rosa-claro: #f8bbd9;
+    --rosa-suave: #fce4ec;
+    --rosa-escuro: #c2185b;
+    --branco: #ffffff;
+}
+
+/* BODY */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, var(--rosa-suave), var(--branco));
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CONTAINER */
+.login-container {
+    background: var(--branco);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(233, 30, 140, 0.2);
+    width: 100%;
+    max-width: 400px;
+}
+
+/* TABS */
+.tabs { display: flex; margin-bottom: 1rem; }
+.tabs button {
+    flex: 1; padding: 0.7rem; border: none; cursor: pointer;
+    background: var(--rosa-claro); font-weight: bold;
+    border-radius: 10px 10px 0 0;
+}
+.tabs button.ativo { background: var(--rosa-principal); color: white; }
+
+/* TITULOS */
+h2, h3 { text-align: center; color: var(--rosa-principal); margin-bottom: 1rem; }
+
+/* INPUTS */
+input, select {
+    width: 100%; padding: 0.7rem; margin-bottom: 1rem;
+    border-radius: 10px; border: 1px solid #ccc;
+}
+
+/* BOTÃO */
+button {
+    width: 100%; padding: 0.8rem; background: var(--rosa-principal);
+    color: white; border: none; border-radius: 10px; cursor: pointer;
+}
+button:hover { background: var(--rosa-escuro); }
+
+.forgot-link {
+    display: block; text-align: center; margin-top: 0.5rem;
+    color: var(--rosa-escuro); cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="login-container">
+
+    <!-- ABAS -->
+    <div class="tabs">
+        <button onclick="mostrarLogin()" id="btnLogin" class="ativo">Entrar</button>
+        <button onclick="mostrarCadastro()" id="btnCadastro">Cadastrar</button>
+    </div>
+
+    <!-- LOGIN -->
+    <form id="loginForm">
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginSenha" placeholder="Senha" required>
+        <button type="submit">Entrar</button>
+        <span class="forgot-link" onclick="esqueciSenha()">Esqueci minha senha</span>
+    </form>
+
+    <!-- CADASTRO -->
+    <form id="registerForm" style="display: none;">
+        <h3>Criar conta</h3>
+        <select id="tipoConta" required>
+            <option value="">Tipo de conta</option>
+            <option value="cliente">Cliente</option>
+            <option value="admin">Administrador</option>
+        </select>
+        <input type="text" id="codigoAdmin" placeholder="Código admin" style="display:none;">
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <input type="password" id="regSenha" placeholder="Senha" required>
+        <button type="submit">Cadastrar</button>
+    </form>
+
+</div>
+
+<script>
+// ELEMENTOS
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const btnLogin = document.getElementById("btnLogin");
+const btnCadastro = document.getElementById("btnCadastro");
+const tipoConta = document.getElementById("tipoConta");
+const codigoAdmin = document.getElementById("codigoAdmin");
+const loginEmail = document.getElementById("loginEmail");
+const loginSenha = document.getElementById("loginSenha");
+const regEmail = document.getElementById("regEmail");
+const regSenha = document.getElementById("regSenha");
+
+// TROCAR TELAS
+function mostrarLogin() {
+    loginForm.style.display = "block";
+    registerForm.style.display = "none";
+    btnLogin.classList.add("ativo");
+    btnCadastro.classList.remove("ativo");
+}
+function mostrarCadastro() {
+    loginForm.style.display = "none";
+    registerForm.style.display = "block";
+    btnLogin.classList.remove("ativo");
+    btnCadastro.classList.add("ativo");
+}
+
+// MOSTRAR CAMPO ADMIN
+tipoConta.addEventListener("change", () => {
+    codigoAdmin.style.display = tipoConta.value === "admin" ? "block" : "none";
+});
+
+// ESQUECI SENHA
+function esqueciSenha() {
+    const email = prompt("Digite seu email para recuperar a senha:");
+    if (email) {
+        alert("Um link de recuperação foi enviado para " + email);
+    }
+}
+
+// CADASTRO
+registerForm.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    localStorage.setItem("usuarioLogado", JSON.stringify({
+        email: regEmail.value,
+        tipo: tipoConta.value
+    }));
+
+    if (tipoConta.value === "admin") {
+        localStorage.setItem("adminLogado", "true");
+    } else {
+        localStorage.removeItem("adminLogado");
+    }
+
+    alert("Cadastro realizado com sucesso!");
+    window.location.href = "index.html";
+});
+
+// LOGIN
+loginForm.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    // Exemplo simples: se email contém "admin", considera admin
+    const tipo = loginEmail.value.includes("admin") ? "admin" : "cliente";
+
+    localStorage.setItem("usuarioLogado", JSON.stringify({
+        email: loginEmail.value,
+        tipo: tipo
+    }));
+
+    if (tipo === "admin") {
+        localStorage.setItem("adminLogado", "true");
+    } else {
+        localStorage.removeItem("adminLogado");
+    }
+
+    alert("Login realizado com sucesso!");
+    // Ao logar, adiciona um doce inicial
+    let doces = JSON.parse(localStorage.getItem("doces")) || [];
+    doces.push({
+        id: Date.now(),
+        nome: "Doce de boas-vindas",
+        descricao: "Um doce especial para você!",
+        preco: 5.00,
+        imagem: "https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=400"
+    });
+    localStorage.setItem("doces", JSON.stringify(doces));
+
+    window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>

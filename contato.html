@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fale Conosco - Sweet Five</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+
+           <!-- Logo do site (imagem + nome) -->
+            <a href="index.html" class="logo">
+                <!-- Logo em imagem -->
+                <img src="https://image2url.com/r2/default/images/1773789252685-75ccb814-1676-406d-8090-5579f97a2e01.jpg" alt="Logo Sweet Five" class="logo-img" width="40">
+
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="cardapio.html" class="nav-link">Cardápio</a>
+                <a href="carrinho.html" class="nav-link nav-cart">
+                    Carrinho
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+                <a href="contato.html" class="nav-link nav-active">Fale Conosco</a>
+                 <a href="login.html" class="nav-link">Login</a>
+
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="contato">
+        <div class="container">
+            <h2 class="section-title">Fale Conosco</h2>
+            <p class="section-subtitle">Estamos prontos para atender você!</p>
+            <div class="contato-buttons">
+                <a href="https://wa.me/559886021121?text=Olá,%20quero%20saber%20mais!" id="whatsappLink" target="_blank" rel="noopener noreferrer" class="btn-contato btn-whatsapp">
+                    <span class="btn-icon">💬</span>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://www.instagram.com/doce_sweetfive?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" id="" target="_blank" rel="noopener noreferrer" class="btn-contato btn-instagram">
+                    <span class="btn-icon">📸</span>
+                    <span>Instagram</span>
+                </a>
+            </div>
+            <p class="contato-note"></p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Sweet Five - Doces que Encantam 💕</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="common.js"></script>
+    <script>
+        const CONFIG = typeof SWEET_FIVE_CONFIG !== 'undefined' ? SWEET_FIVE_CONFIG : { whatsapp: '5511999999999', instagram: 'sweetfive' };
+        document.getElementById('whatsappLink').href = `https://wa.me/${CONFIG.whatsapp}?text=Olá! Gostaria de falar com a Sweet Five`;
+        document.getElementById('instagramLink').href = `https://instagram.com/${CONFIG.instagram}`;
+    </script>
+</body>
+</html>
